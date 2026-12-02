@@ -1,0 +1,22 @@
+
+{% extends "base.html" %}
+{% block title %}HR Preparation{% endblock %}
+{% block content %}
+<h1>HR Interview Preparation</h1>
+<p>Prepare your answers for common HR interview questions.</p>
+
+{% for q in questions %}
+<div class="card">
+    <h3>Q{{ loop.index }}. {{ q }}</h3>
+    <p>Tip: Give a clear, honest answer with a relevant example.</p>
+</div>
+{% endfor %}
+
+<div class="card">
+    <h2>STAR Method</h2>
+    <p><b>S:</b> Situation</p>
+    <p><b>T:</b> Task</p>
+    <p><b>A:</b> Action</p>
+    <p><b>R:</b> Result</p>
+</div>
+{% endblock %}

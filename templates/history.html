@@ -1,0 +1,29 @@
+
+{% extends "base.html" %}
+{% block title %}My Progress{% endblock %}
+{% block content %}
+<h1>My Preparation History</h1>
+
+<h2>Aptitude Quiz History</h2>
+{% for q in quizzes %}
+<div class="card">
+    <b>{{ q.category }}</b>
+    <p>Score: {{ q.score }}/{{ q.total }}</p>
+    <small>{{ q.created_at }}</small>
+</div>
+{% else %}
+<p>No quiz history available.</p>
+{% endfor %}
+
+<h2>Mock Interview History</h2>
+{% for i in interviews %}
+<div class="card">
+    <b>{{ i.category }}</b>
+    <p>{{ i.question }}</p>
+    <p>Score: {{ i.score }}/100</p>
+    <p>{{ i.feedback }}</p>
+</div>
+{% else %}
+<p>No interview history available.</p>
+{% endfor %}
+{% endblock %}

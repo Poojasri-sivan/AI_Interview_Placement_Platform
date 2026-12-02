@@ -1,0 +1,23 @@
+
+{% extends "base.html" %}
+{% block title %}Interview Feedback{% endblock %}
+{% block content %}
+<h1>Interview Evaluation Result</h1>
+
+<div class="card">
+    <h3>{{ question }}</h3>
+    <h1>{{ score }}/100</h1>
+    <p>{{ feedback }}</p>
+</div>
+
+<div class="card">
+    <h2>Improvement Suggestions</h2>
+    <p>1. Explain the concept clearly.</p>
+    <p>2. Include important technical keywords.</p>
+    <p>3. Give a real-world example.</p>
+    <p>4. Practise answering confidently.</p>
+</div>
+
+<a class="btn" href="{{ url_for('mock_interview') }}">Try Again</a>
+<a class="btn secondary" href="{{ url_for('dashboard') }}">Dashboard</a>
+{% endblock %}

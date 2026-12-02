@@ -1,0 +1,10 @@
+
+{% extends "base.html" %}
+{% block title %}Page Not Found{% endblock %}
+{% block content %}
+<div class="form-box">
+    <h1>404</h1>
+    <h2>Page Not Found</h2>
+    <a class="btn" href="{{ url_for('index') }}">Go Home</a>
+</div>
+{% endblock %}

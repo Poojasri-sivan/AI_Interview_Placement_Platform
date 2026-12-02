@@ -1,0 +1,27 @@
+
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>AI Interview & Placement Preparation</h1>
+    <p>Prepare for your dream job with aptitude tests,
+       technical questions and mock interviews.</p>
+    <a class="btn" href="{{ url_for('register') }}">Get Started</a>
+    <a class="btn secondary" href="{{ url_for('login') }}">Login</a>
+</section>
+
+<section class="cards">
+    <div class="card">
+        <h2>Aptitude Practice</h2>
+        <p>Improve your reasoning and problem-solving skills.</p>
+    </div>
+    <div class="card">
+        <h2>Technical Interviews</h2>
+        <p>Prepare Python, Java, SQL and OOP questions.</p>
+    </div>
+    <div class="card">
+        <h2>Mock Interviews</h2>
+        <p>Practise answers and receive automated feedback.</p>
+    </div>
+</section>
+{% endblock %}

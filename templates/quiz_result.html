@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+{% block title %}Quiz Result{% endblock %}
+{% block content %}
+<h1>Quiz Completed!</h1>
+
+<div class="card">
+    <h2>{{ category }}</h2>
+    <h1>{{ score }} / {{ total }}</h1>
+    <p>Percentage: {{ (score / total * 100)|round|int }}%</p>
+
+    {% if score >= 4 %}
+        <h3>Excellent performance!</h3>
+    {% elif score >= 3 %}
+        <h3>Good work! Keep practising.</h3>
+    {% else %}
+        <h3>More practice is recommended.</h3>
+    {% endif %}
+</div>
+
+{% for r in results %}
+<div class="card">
+    <h3>{{ loop.index }}. {{ r.question }}</h3>
+    <p>Your answer: {{ r.selected }}</p>
+    <p>Correct answer: {{ r.answer }}</p>
+    {% if r.correct %}
+        <span class="correct">Correct</span>
+    {% else %}
+        <span class="wrong">Incorrect</span>
+    {% endif %}
+</div>
+{% endfor %}
+
+<a class="btn" href="{{ url_for('quiz_home') }}">Try Another Quiz</a>
+<a class="btn secondary" href="{{ url_for('dashboard') }}">Dashboard</a>
+{% endblock %}

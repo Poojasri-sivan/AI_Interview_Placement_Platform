@@ -1,0 +1,55 @@
+
+{% extends "base.html" %}
+{% block title %}Mock Interview{% endblock %}
+{% block content %}
+<h1>AI Mock Interview</h1>
+<p>Choose a category, answer the question and receive feedback.</p>
+
+<form method="POST" class="form-box">
+    <label>Interview Category</label>
+    <select name="category" id="category" required>
+        {% for c in categories %}
+        <option value="{{ c }}">{{ c }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Interview Question</label>
+    <select name="question" id="question" required></select>
+
+    <label>Your Answer</label>
+    <textarea name="answer" rows="8"
+              placeholder="Type your interview answer here..."
+              required></textarea>
+
+    <button class="btn" type="submit">Evaluate Answer</button>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const data = {{ {
+    'Python': technical['Python']|map(attribute=0)|list,
+    'Java': technical['Java']|map(attribute=0)|list,
+    'SQL & DBMS': technical['SQL & DBMS']|map(attribute=0)|list,
+    'OOP Concepts': technical['OOP Concepts']|map(attribute=0)|list,
+    'HR': hr_questions
+}|tojson }};
+
+const category = document.getElementById("category");
+const question = document.getElementById("question");
+
+function updateQuestions() {
+    question.innerHTML = "";
+
+    (data[category.value] || []).forEach(item => {
+        const option = document.createElement("option");
+        option.value = item;
+        option.textContent = item;
+        question.appendChild(option);
+    });
+}
+
+category.addEventListener("change", updateQuestions);
+updateQuestions();
+</script>
+{% endblock %}

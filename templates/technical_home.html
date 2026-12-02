@@ -1,0 +1,18 @@
+
+{% extends "base.html" %}
+{% block title %}Technical Preparation{% endblock %}
+{% block content %}
+<h1>Technical Interview Preparation</h1>
+<p>Select your technical subject.</p>
+
+<div class="cards">
+{% for category in categories %}
+    <a class="card"
+       href="{{ url_for('question_bank', category=category) }}">
+        <h2>{{ category }}</h2>
+        <p>View commonly asked interview questions.</p>
+        <span class="btn">Explore</span>
+    </a>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+
+{% extends "base.html" %}
+{% block title %}Aptitude{% endblock %}
+{% block content %}
+<h1>Aptitude Preparation</h1>
+<p>Select a category to begin.</p>
+
+<div class="cards">
+{% for category in categories %}
+    <a class="card"
+       href="{{ url_for('take_quiz', category=category) }}">
+        <h2>{{ category }}</h2>
+        <p>Practice five multiple-choice questions.</p>
+        <span class="btn">Start Quiz</span>
+    </a>
+{% endfor %}
+</div>
+{% endblock %}

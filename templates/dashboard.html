@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Welcome, {{ session.get('name') }}!</h1>
+<p>Your placement preparation dashboard</p>
+
+<div class="cards">
+    <div class="card">
+        <h2>{{ quiz_count }}</h2>
+        <p>Quizzes Completed</p>
+    </div>
+    <div class="card">
+        <h2>{{ average }}%</h2>
+        <p>Average Quiz Score</p>
+    </div>
+    <div class="card">
+        <h2>{{ interview_count }}</h2>
+        <p>Interview Attempts</p>
+    </div>
+    <div class="card">
+        <h2>{{ interview_average }}/100</h2>
+        <p>Average Interview Score</p>
+    </div>
+</div>
+
+<div class="cards">
+    <a class="card" href="{{ url_for('quiz_home') }}">
+        <h2>Aptitude Practice</h2>
+        <p>Start your quiz</p>
+    </a>
+    <a class="card" href="{{ url_for('technical_home') }}">
+        <h2>Technical Questions</h2>
+        <p>Explore technical topics</p>
+    </a>
+    <a class="card" href="{{ url_for('hr') }}">
+        <h2>HR Preparation</h2>
+        <p>Practise HR questions</p>
+    </a>
+    <a class="card" href="{{ url_for('mock_interview') }}">
+        <h2>Mock Interview</h2>
+        <p>Evaluate your answers</p>
+    </a>
+</div>
+
+<h2>Recent Quiz Attempts</h2>
+{% for q in quizzes %}
+<div class="card">
+    {{ q.category }} — {{ q.score }}/{{ q.total }}
+</div>
+{% else %}
+<p>No quizzes completed yet.</p>
+{% endfor %}
+{% endblock %}

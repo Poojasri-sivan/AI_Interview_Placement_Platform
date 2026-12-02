@@ -1,0 +1,18 @@
+
+{% extends "base.html" %}
+{% block title %}{{ category }} Questions{% endblock %}
+{% block content %}
+<h1>{{ category }} Interview Questions</h1>
+
+{% for q, a in questions %}
+<div class="card">
+    <h3>Q{{ loop.index }}. {{ q }}</h3>
+    <details>
+        <summary>View Answer</summary>
+        <p>{{ a }}</p>
+    </details>
+</div>
+{% endfor %}
+
+<a class="btn" href="{{ url_for('technical_home') }}">Back</a>
+{% endblock %}

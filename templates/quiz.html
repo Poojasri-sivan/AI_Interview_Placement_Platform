@@ -1,0 +1,28 @@
+
+{% extends "base.html" %}
+{% block title %}{{ category }} Quiz{% endblock %}
+{% block content %}
+<h1>{{ category }} Test</h1>
+<p>Answer all questions and submit your test.</p>
+
+<form method="POST">
+{% for q in questions %}
+    {% set qi = loop.index0 %}
+    <div class="card">
+        <h3>Q{{ loop.index }}. {{ q.q }}</h3>
+
+        {% for option in q.options %}
+            <label class="option">
+                <input type="radio"
+                       name="q{{ qi }}"
+                       value="{{ option }}"
+                       required>
+                {{ option }}
+            </label>
+        {% endfor %}
+    </div>
+{% endfor %}
+
+<button class="btn" type="submit">Submit Test</button>
+</form>
+{% endblock %}

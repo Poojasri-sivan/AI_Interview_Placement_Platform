@@ -1,0 +1,15 @@
+
+{% extends "base.html" %}
+{% block title %}Placement Resources{% endblock %}
+{% block content %}
+<h1>Company Placement Preparation</h1>
+<p>Explore important preparation areas for popular recruiters.</p>
+
+{% for name, topics in companies %}
+<div class="card">
+    <h2>{{ name }}</h2>
+    <p>Recommended preparation topics:</p>
+    <p>{{ topics }}</p>
+</div>
+{% endfor %}
+{% endblock %}
