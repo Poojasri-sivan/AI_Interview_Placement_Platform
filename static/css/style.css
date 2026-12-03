@@ -8,11 +8,11 @@
 body {
     font-family: Arial, sans-serif;
     background: #f4f6fc;
-    color: #202b45;
+    color: #322045;
 }
 
 header {
-    background: #202b52;
+    background: #204252;
     color: white;
     padding: 20px 5%;
     display: flex;
@@ -73,7 +73,7 @@ nav a:hover {
 .btn {
     display: inline-block;
     padding: 12px 22px;
-    background: #586fe8;
+    background: #58bae8;
     color: white;
     border: none;
     border-radius: 7px;
@@ -84,11 +84,11 @@ nav a:hover {
 }
 
 .btn:hover {
-    background: #384ec2;
+    background: #9238c2;
 }
 
 .secondary {
-    background: #26365c;
+    background: #44265c;
 }
 
 .cards {
@@ -108,13 +108,13 @@ nav a:hover {
 }
 
 .card h2, .card h3 {
-    color: #344b9b;
+    color: #80349b;
     margin-bottom: 12px;
 }
 
 .card p {
     line-height: 1.7;
-    color: #68738a;
+    color: #68838a;
     margin-bottom: 8px;
 }
 
@@ -130,7 +130,7 @@ nav a:hover {
 .form-box h2 {
     text-align: center;
     margin-bottom: 25px;
-    color: #344b9b;
+    color: #7c349b;
 }
 
 input, textarea, select {
@@ -159,12 +159,12 @@ label.option input {
 }
 
 .correct {
-    color: green;
+    color: rgb(0, 128, 113);
     font-weight: bold;
 }
 
 .wrong {
-    color: red;
+    color: rgb(255, 153, 0);
     font-weight: bold;
 }
 
@@ -174,7 +174,7 @@ details {
 }
 
 summary {
-    color: #586fe8;
+    color: #aa58e8;
     font-weight: bold;
 }
 
@@ -187,12 +187,12 @@ summary {
 
 .alert.success {
     background: #dcf5e9;
-    color: #16764d;
+    color: #167660;
 }
 
 .alert.danger {
     background: #ffe4e5;
-    color: #a12c3b;
+    color: #a1632c;
 }
 
 .alert.warning {
@@ -203,7 +203,7 @@ summary {
 footer {
     text-align: center;
     padding: 22px;
-    background: #202b52;
+    background: #402052;
     color: white;
     font-size: 13px;
     margin-top: 40px;
