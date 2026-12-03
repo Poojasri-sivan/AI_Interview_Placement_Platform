@@ -1,7 +1,7 @@
 
 # AI Interview and Placement Preparation Platform
-   -Pooja Sri
-   
+   ##- Pooja Sri
+
 ## Project Overview
 
 The AI Interview and Placement Preparation Platform is a
